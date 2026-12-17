@@ -1,0 +1,38 @@
+# ===== 大文件 / 权重 =====
+*.pt
+*.onnx
+*.pth
+*.zip
+*.tar.gz
+
+# ===== 数据与训练输出 =====
+data/
+datasets/
+runs/
+*.cache
+labels.cache
+alarms/
+output/
+sam2_output/
+sam_result*.jpg
+measure_result_*.jpg
+*.log
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ===== 秘密 =====
+.env
+kaggle.json
+*.key

@@ -1,0 +1,11 @@
+# 核心依赖（训练 / 推理 / 分割 / 测量）
+ultralytics>=8.4        # YOLOv8 / SAM 2.1 / YOLOE
+torch>=2.0
+torchvision>=0.15
+onnx>=1.14
+onnxruntime>=1.16
+onnxscript>=0.1         # torch >=2.6 ONNX 导出需要
+opencv-python>=4.8
+numpy>=1.24
+Pillow>=10.0
+PyYAML>=6.0
