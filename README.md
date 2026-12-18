@@ -1,9 +1,9 @@
 # 煤炭传送带异物破损检测系统
 
-> YOLOv8 检测 · ONNX 部署 · SAM 2.1 分割 · 几何测量 · 视频流实时报警
+> YOLOv8 检测 · ONNX 部署 · SAM 2.1 分割 · 几何测量 · VLM 巡检报告 · 视频流实时报警
 
 **4 类缺陷**（异物 foreign / 堵塞 block / 裂纹 crack / 孔洞 hole）｜ **2263 张自建数据**｜ **13,987 个标注框**
-**mAP50 54.3% → 75.4%（+21.1 点）**｜ **ONNX CPU 26 FPS**｜ **像素级分割测量**
+**mAP50 54.3% → 75.4%（+21.1 点）**｜ **ONNX CPU 26 FPS**｜ **像素级分割测量**｜ **AI 巡检报告 + Streamlit Web**
 
 ---
 
@@ -26,6 +26,15 @@
 | 视频流实时检测 + 报警 | IOU 跟踪 + 5 帧防抖 + 去重 + 截图 + CSV 日志 |
 | SAM 2.1 分割 | 48 检测 → **48 mask**（val 5 张图，100% 对应）|
 | 掩码几何测量 | 面积 / 长边 / 短边 / **最大宽度** / 长宽比 / 朝向 |
+
+### 3. VLM 巡检报告（大模型落地）
+
+| 能力 | 结果 |
+|---|---|
+| 检测 → 掩码测量 → 规则统计 → AI 写报告 | 一条命令产出 `report.md` |
+| 三组对照（A 只给数据 / B 数据+图 / C 只看图）| **VLM 只适合写报告，不适合做视觉判断** |
+| Web 界面 | Streamlit 上传→检测→标注图→明细表→报告→下载 |
+| 幻觉防护 | 不给图 + 严格 prompt + 数字全部由代码算 |
 
 ---
 
@@ -88,8 +97,15 @@ conveyor-defect-detection/
 │   ├── geo_04_homography_math.py
 │   ├── geo_05_affine_vs_perspective.py
 │   └── geo_06_estimate_distance.py
+├── 07_vlm_report/           VLM 巡检报告系统（大模型落地）
+│   ├── inspect_report.py    检测→分割→统计→GLM 写报告（CLI）
+│   ├── app.py               Streamlit Web 界面
+│   ├── vlm_report_demo.py   三组对照实验
+│   └── sample_output/       报告样例
 ├── docs/
 │   ├── 实验记录.md           完整实验记录（0~6 号实验）
+│   ├── vlm_report_experiment.md  VLM 三组对照实验
+│   ├── vlm_experiment_raw.md 三组报告原文
 │   └── p2_oversample_experiment.md
 ├── figures/                 结果可视化
 ├── requirements.txt
@@ -114,6 +130,13 @@ conveyor-defect-detection/
 ### 视频流实时检测
 
 ![视频流截图](figures/video_stream_screenshot.jpg)
+
+### SAM 2.1 掩码 + 中文标签（VLM 巡检系统的标注输出）
+
+![SAM 掩码标注](figures/vlm_mask_annotated.jpg)
+
+> 橙色 = SAM 2.1 mask，绿色 = YOLO 框，中文标签用 PIL 绘制
+> （`cv2.putText` 不支持中文，会全是 `???`）
 
 ---
 
@@ -160,6 +183,21 @@ conveyor-defect-detection/
 - 仿射（3 点）**无法**把梯形还原成矩形；透视（4 点）可以
 - 单目测距两法：① 相机高度 + 俯角 ② 已知参照物 `Z = f·X/w`
 - 局限：**单目无法直接知道 Z**；越远越不准
+
+### 实验 7：VLM 巡检报告（大模型落地）
+
+三组对照 + GT 核对：
+
+| 组 | 输入 | 结果 |
+|---|---|---|
+| A | 只给检测结果 | 结构完整、无错误（偏模板化）|
+| B | 检测结果 + 图 | **4 个位置描述全错**（VLM 编位置）|
+| C | 只看图 | **幻觉**：说存在裂纹/孔洞/异物（GT 全是 block）|
+
+- **结论**：VLM 适合写报告（语言组织），不适合做视觉判断
+- **最终方案**：数字由代码算（YOLO + SAM + OpenCV + 规则），VLM 只把"事实清单"写成中文（**不给图**）
+- **幻觉防护**：严格 prompt（"只能用我提供的数据 / 不要描述你看到的 / 数字必须一致"）
+- **产品化**：`inspect_report.py`（CLI）+ `app.py`（Streamlit）
 
 ---
 
@@ -227,6 +265,15 @@ python 05_sam2/sam2_pipeline.py --images /path/to/images --yolo best.pt --limit 
 ```bash
 python 04_detect_measure/video_stream_detect.py            # 摄像头
 python 04_detect_measure/industrial_detect.py --src video.mp4
+```
+
+### VLM 巡检报告（大模型）
+
+```bash
+# 需要：best.pt + sam2.1_t.pt（74MB）+ 智谱 API key（可选）
+$env:ZHIPU_KEY="你的key"        # Windows（不填则降级为模板报告）
+python 07_vlm_report/inspect_report.py --images <图片目录> --limit 5 --out ./inspection_out
+streamlit run 07_vlm_report/app.py     # Web 界面
 ```
 
 ---

@@ -1,0 +1,456 @@
+{
+  "generated_at": "2026-12-17T21:48:28",
+  "config": {
+    "conf": 0.3,
+    "iou": 0.3,
+    "agnostic_nms": true,
+    "weights": "D:\\BaiduNetdiskDownload\\yolo检测皮带机\\煤炭传送带异物破损检测系统10\\models\\best.pt",
+    "sam": "C:\\Users\\HP\\Documents\\deepseek-harness\\default-workspace\\cv-13weeks\\w6_vlm\\sam2.1_t.pt",
+    "mask": true
+  },
+  "summary": {
+    "total_images": 2,
+    "total_detections": 19,
+    "images_with_defects": 2,
+    "images_clean": 0,
+    "max_detections_in_one_image": 16,
+    "by_class": {
+      "物料堆积": 19
+    },
+    "overall_risk": "高",
+    "mask_stats": {
+      "n_masked": 19,
+      "max_area_px": 21025,
+      "mean_area_px": 2541.5,
+      "max_width_px": 111.8,
+      "mean_width_px": 29.8
+    }
+  },
+  "results": [
+    {
+      "image": "test-103-_jpg.rf.6d341463edcf7fa2055a889fe3dfe16f.jpg",
+      "image_path": "D:\\BaiduNetdiskDownload\\yolo检测皮带机\\煤炭传送带异物破损检测系统10\\datasets\\煤炭传送带异物破损检测数据集\\val\\images\\test-103-_jpg.rf.6d341463edcf7fa2055a889fe3dfe16f.jpg",
+      "width": 640,
+      "height": 640,
+      "n_detections": 3,
+      "detections": [
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.568,
+          "box": [
+            335.6,
+            12.4,
+            396.1,
+            61.4
+          ],
+          "size_px": [
+            60.5,
+            49.1
+          ],
+          "area_ratio": 0.0072,
+          "area_px": 1641,
+          "length_px": 49.4,
+          "width_px": 44.6,
+          "max_width_px": 36.4,
+          "aspect": 1.11
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.464,
+          "box": [
+            130.0,
+            273.8,
+            308.6,
+            512.7
+          ],
+          "size_px": [
+            178.5,
+            238.9
+          ],
+          "area_ratio": 0.1041,
+          "area_px": 21025,
+          "length_px": 235.0,
+          "width_px": 126.0,
+          "max_width_px": 111.8,
+          "aspect": 1.86
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.315,
+          "box": [
+            164.3,
+            476.3,
+            200.0,
+            525.5
+          ],
+          "size_px": [
+            35.7,
+            49.1
+          ],
+          "area_ratio": 0.0043,
+          "area_px": 1106,
+          "length_px": 46.0,
+          "width_px": 33.0,
+          "max_width_px": 30.0,
+          "aspect": 1.39
+        }
+      ],
+      "max_area_ratio": 0.1041,
+      "risk": "高",
+      "time_s": 2.53
+    },
+    {
+      "image": "test-104-_jpg.rf.1771a4f5be6de81ff18d5f10f6248b41.jpg",
+      "image_path": "D:\\BaiduNetdiskDownload\\yolo检测皮带机\\煤炭传送带异物破损检测系统10\\datasets\\煤炭传送带异物破损检测数据集\\val\\images\\test-104-_jpg.rf.1771a4f5be6de81ff18d5f10f6248b41.jpg",
+      "width": 640,
+      "height": 640,
+      "n_detections": 16,
+      "detections": [
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.913,
+          "box": [
+            215.8,
+            317.4,
+            331.9,
+            532.4
+          ],
+          "size_px": [
+            116.1,
+            215.0
+          ],
+          "area_ratio": 0.0609,
+          "area_px": 14676,
+          "length_px": 207.7,
+          "width_px": 106.6,
+          "max_width_px": 102.3,
+          "aspect": 1.95
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.879,
+          "box": [
+            258.6,
+            0.0,
+            313.1,
+            57.9
+          ],
+          "size_px": [
+            54.6,
+            57.9
+          ],
+          "area_ratio": 0.0077,
+          "area_px": 2482,
+          "length_px": 60.0,
+          "width_px": 52.0,
+          "max_width_px": 50.7,
+          "aspect": 1.15
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.846,
+          "box": [
+            268.1,
+            521.3,
+            289.4,
+            562.7
+          ],
+          "size_px": [
+            21.3,
+            41.4
+          ],
+          "area_ratio": 0.0022,
+          "area_px": 616,
+          "length_px": 38.0,
+          "width_px": 21.0,
+          "max_width_px": 20.8,
+          "aspect": 1.81
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.838,
+          "box": [
+            255.7,
+            284.9,
+            274.9,
+            320.9
+          ],
+          "size_px": [
+            19.2,
+            36.0
+          ],
+          "area_ratio": 0.0017,
+          "area_px": 537,
+          "length_px": 32.0,
+          "width_px": 18.0,
+          "max_width_px": 19.2,
+          "aspect": 1.78
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.824,
+          "box": [
+            327.8,
+            384.2,
+            359.1,
+            471.7
+          ],
+          "size_px": [
+            31.2,
+            87.5
+          ],
+          "area_ratio": 0.0067,
+          "area_px": 1711,
+          "length_px": 87.0,
+          "width_px": 25.0,
+          "max_width_px": 26.0,
+          "aspect": 3.48
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.812,
+          "box": [
+            273.2,
+            562.9,
+            296.4,
+            615.9
+          ],
+          "size_px": [
+            23.2,
+            53.1
+          ],
+          "area_ratio": 0.003,
+          "area_px": 893,
+          "length_px": 48.7,
+          "width_px": 22.3,
+          "max_width_px": 22.4,
+          "aspect": 2.18
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.76,
+          "box": [
+            267.4,
+            238.6,
+            283.8,
+            261.9
+          ],
+          "size_px": [
+            16.4,
+            23.2
+          ],
+          "area_ratio": 0.0009,
+          "area_px": 309,
+          "length_px": 23.0,
+          "width_px": 16.0,
+          "max_width_px": 17.2,
+          "aspect": 1.44
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.744,
+          "box": [
+            282.8,
+            311.4,
+            299.8,
+            339.2
+          ],
+          "size_px": [
+            17.0,
+            27.8
+          ],
+          "area_ratio": 0.0012,
+          "area_px": 284,
+          "length_px": 24.0,
+          "width_px": 14.8,
+          "max_width_px": 14.4,
+          "aspect": 1.62
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.687,
+          "box": [
+            269.3,
+            58.5,
+            283.0,
+            83.7
+          ],
+          "size_px": [
+            13.7,
+            25.2
+          ],
+          "area_ratio": 0.0008,
+          "area_px": 233,
+          "length_px": 25.0,
+          "width_px": 13.0,
+          "max_width_px": 12.4,
+          "aspect": 1.92
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.659,
+          "box": [
+            275.0,
+            90.1,
+            284.7,
+            117.2
+          ],
+          "size_px": [
+            9.6,
+            27.1
+          ],
+          "area_ratio": 0.0006,
+          "area_px": 219,
+          "length_px": 27.0,
+          "width_px": 9.0,
+          "max_width_px": 10.0,
+          "aspect": 3.0
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.646,
+          "box": [
+            293.4,
+            531.7,
+            310.7,
+            570.2
+          ],
+          "size_px": [
+            17.3,
+            38.5
+          ],
+          "area_ratio": 0.0016,
+          "area_px": 474,
+          "length_px": 35.0,
+          "width_px": 16.0,
+          "max_width_px": 17.2,
+          "aspect": 2.19
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.624,
+          "box": [
+            298.9,
+            570.7,
+            323.3,
+            640.0
+          ],
+          "size_px": [
+            24.4,
+            69.3
+          ],
+          "area_ratio": 0.0041,
+          "area_px": 1143,
+          "length_px": 65.0,
+          "width_px": 24.0,
+          "max_width_px": 24.0,
+          "aspect": 2.71
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.623,
+          "box": [
+            285.2,
+            177.0,
+            299.2,
+            197.3
+          ],
+          "size_px": [
+            14.0,
+            20.3
+          ],
+          "area_ratio": 0.0007,
+          "area_px": 229,
+          "length_px": 20.0,
+          "width_px": 14.0,
+          "max_width_px": 14.4,
+          "aspect": 1.43
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.586,
+          "box": [
+            284.2,
+            54.9,
+            299.8,
+            75.7
+          ],
+          "size_px": [
+            15.6,
+            20.7
+          ],
+          "area_ratio": 0.0008,
+          "area_px": 259,
+          "length_px": 18.3,
+          "width_px": 17.0,
+          "max_width_px": 15.6,
+          "aspect": 1.08
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.391,
+          "box": [
+            277.6,
+            291.2,
+            289.7,
+            314.8
+          ],
+          "size_px": [
+            12.1,
+            23.6
+          ],
+          "area_ratio": 0.0007,
+          "area_px": 188,
+          "length_px": 24.0,
+          "width_px": 10.0,
+          "max_width_px": 10.4,
+          "aspect": 2.4
+        },
+        {
+          "class_name": "block",
+          "class_cn": "物料堆积",
+          "conf": 0.331,
+          "box": [
+            270.2,
+            609.1,
+            280.1,
+            639.2
+          ],
+          "size_px": [
+            9.9,
+            30.1
+          ],
+          "area_ratio": 0.0007,
+          "area_px": 263,
+          "length_px": 29.4,
+          "width_px": 10.0,
+          "max_width_px": 10.4,
+          "aspect": 2.92
+        }
+      ],
+      "max_area_ratio": 0.0609,
+      "risk": "高",
+      "time_s": 2.3
+    }
+  ],
+  "ai_report": "一、总体情况\n巡检图片数：2张，发现缺陷总数：19个，有缺陷图片：2张，无缺陷图片：0张。缺陷类别分布为物料堆积，总体风险等级为高。\n\n二、主要发现\n两幅图片均存在物料堆积缺陷，其中test-104-_jpg.rf.1771a4f5be6de81ff18d5f1图片缺陷最多，达16个。\n\n三、处理建议\n1. 对物料堆积问题进行彻底清理，确保设备运行环境整洁。\n2. 增加日常巡检频率，加强对物料堆积的监控。\n3. 优化物料摆放流程，减少堆积现象发生。\n4. 对巡检人员进行专项培训，提高对物料堆积缺陷的识别能力。",
+  "ai_error": null
+}
